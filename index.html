@@ -490,12 +490,12 @@ function render(){
  ({voice:vVoice,welcome:vWelcome,home:vHome,post:vPost,play:vPlay,result:vResult,vocab:vVocab,quiz:vQuiz,book:vBook,cert:vCert,help:vHelp}[V.view])();
 }
 function pctTxt(x){return x<0?'لم تبدأ':x+'٪'}
+function topBtns(){return `<div class="topbtns"><button class="btn ghost" data-act="help">${icon('help','s')} كيف تستخدم البرنامج</button>${STANDALONE?'':`<button class="btn ${DEFER?'gold':'ghost'}" data-act="helpinst">⬇️ تثبيت البرنامج</button>`}<a class="btn ghost full" href="https://tamerlokman.github.io/yanbu-gate/lecture.pdf" download="Security-English-Lecture-Tammakan.pdf" target="_blank" rel="noopener">📄 تحميل شرائح المحاضرة (PDF)</a></div>`}
 function vWelcome(){
- app.innerHTML=`<section class="card hero">${HERO}<h2>مرحبًا بك في «بوابة ينبع»</h2>
+ app.innerHTML=`${topBtns()}<section class="card hero">${HERO}<h2>مرحبًا بك في «بوابة ينبع»</h2>
  <p>برنامج تدريبي للغة الإنجليزية في العمل الأمني والتعامل مع الجمهور والسياح. كل الأقسام مفتوحة لك، وتتدرب بالسرعة التي تناسبك.</p>
  <label class="lbl" for="nm">اكتب اسمك</label><input id="nm" class="inp" maxlength="24" placeholder="الاسم" autocomplete="off">
  <button class="btn gold wide" data-act="start">ابدأ</button>
- <button class="btn ghost wide" data-act="help">${icon('help','s')} كيف تستخدم البرنامج؟</button>
  ${TTS?'':'<p class="warn">جهازك لا يدعم النطق الصوتي؛ ستظهر النصوص بدل الصوت.</p>'}</section>`;
 }
 function postCard(p,i){const s=stOf(p.id),d=postDone(i),n=s.filter(x=>x>=PASS).length;
@@ -505,7 +505,7 @@ function vHome(){
  const dc=doneCount(),tot=POSTS.length;
  app.innerHTML=`<section class="card badge"><div><div class="sm">مرحبًا</div><h2>${esc(S.name)}</h2></div>
   <div class="prg"><div class="sm">تقدّمك</div><b>${dc} من ${tot} أقسام</b><span class="mini wide"><i style="width:${Math.round(dc/tot*100)}%"></i></span></div></section>
- <div class="topbtns"><button class="btn ghost" data-act="help">${icon('help','s')} كيف تستخدم البرنامج</button>${STANDALONE?'':`<button class="btn ${DEFER?'gold':'ghost'}" data-act="helpinst">⬇️ تثبيت البرنامج</button>`}<a class="btn ghost full" href="https://tamerlokman.github.io/yanbu-gate/lecture.pdf" download="Security-English-Lecture-Tammakan.pdf" target="_blank" rel="noopener">📄 تحميل شرائح المحاضرة (PDF)</a></div>
+ ${topBtns()}
  <h3 class="sec">المواقف العامة</h3>
  <div class="posts">${POSTS.map((p,i)=>p.grp==='gen'?postCard(p,i):'').join('')}</div>
  <h3 class="sec">عبارات تخصصك</h3>
@@ -680,7 +680,7 @@ function vHelp(){
  const tabs=`<div class="tabs big"><button class="tab ${sec==='use'?'on':''}" data-act="help">${icon('help','s')} طريقة الاستخدام</button><button class="tab ${sec==='install'?'on':''}" data-act="helpinst">⬇️ التثبيت</button></div>`;
  const useHtml=`<section class="card"><h2>${icon('help','s')} كيف تستخدم البرنامج؟</h2><p>شرح مختصر في ثماني خطوات.</p></section>
  ${st.map(s=>`<div class="step"><span class="num">${s[0]}</span><div><b>${s[1]}</b><p>${s[2]}</p></div></div>`).join('')}
- <section class="card"><b>نصائح</b><ul class="tips"><li>يعمل على الجوال والجهاز اللوحي والكمبيوتر، ويحفظ تقدّمك على نفس الجهاز ونفس المتصفح.</li><li>إن لم تسمع صوتًا: ارفع الصوت وتأكد أن الجهاز ليس على الوضع الصامت، أو جرّب «صوت النطق».</li><li>زر «تحميل شرائح المحاضرة (PDF)» في الصفحة الرئيسية يحمّل شرائح المحاضرة للرجوع إليها.</li><li>تدرّب عشر دقائق يوميًا أفضل من ساعة مرة واحدة.</li></ul></section>`;
+ <section class="card"><b>نصائح</b><ul class="tips"><li>يعمل على الجوال والجهاز اللوحي والكمبيوتر، ويحفظ تقدّمك على نفس الجهاز ونفس المتصفح.</li><li>إن لم تسمع صوتًا: ارفع الصوت وتأكد أن الجهاز ليس على الوضع الصامت، أو جرّب «صوت النطق».</li><li>زر «تحميل شرائح المحاضرة (PDF)» أعلى الصفحة الأولى والصفحة الرئيسية يحمّل شرائح المحاضرة للرجوع إليها.</li><li>تدرّب عشر دقائق يوميًا أفضل من ساعة مرة واحدة.</li></ul></section>`;
  app.innerHTML=`<button class="back" data-act="${S.name?'home':'welcome'}">‹ رجوع</button>${tabs}${sec==='install'?installHtml():useHtml}
  <div class="row"><button class="btn gold wide" data-act="${S.name?'home':'welcome'}">ابدأ التدريب</button></div>`;
 }
