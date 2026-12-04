@@ -1,6 +1,6 @@
 # Yanbu Gate · بوابة ينبع
 
-English practice for security-sector staff in Yanbu (Tamakkun programme, Taibah University – Yanbu branch).
+English practice for security-sector staff in Yanbu (Tammakan programme, Taibah University – Yanbu branch).
 Open: https://tamerlokman.github.io/yanbu-gate/ — works on phones, tablets and computers, installable as an app, and offline after the first visit.
 
 Made by Dr. Tamer Lokman.
